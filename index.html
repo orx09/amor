@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Candy 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .intro-screen {
+            text-align: center;
+            animation: fadeIn 2s;
+        }
+
+        .heart-icon {
+            font-size: 80px;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin: 20px 0;
+            filter: drop-shadow(0 0 20px #ff1493);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .main-title {
+            font-size: 48px;
+            color: #ff69b4;
+            text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4;
+            margin: 20px 0;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4; }
+            50% { text-shadow: 0 0 30px #ff1493, 0 0 60px #ff69b4, 0 0 80px #ff1493; }
+        }
+
+        .start-btn {
+            padding: 20px 50px;
+            font-size: 24px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.7);
+        }
+
+        .main-content {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(255, 20, 147, 0.4);
+            border-color: rgba(255, 105, 180, 0.6);
+        }
+
+        .kuromi-section {
+            text-align: center;
+            position: relative;
+        }
+
+        .kuromi-text {
+            font-size: 100px;
+            animation: float 3s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .message {
+            color: white;
+            font-size: 24px;
+            line-height: 1.8;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin: 20px 0;
+        }
+
+        .highlight {
+            color: #ff69b4;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff1493;
+        }
+
+        .car-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .car-emoji {
+            font-size: 80px;
+            animation: drive 4s infinite;
+        }
+
+        @keyframes drive {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.2), rgba(255, 105, 180, 0.2));
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            transition: all 0.3s;
+        }
+
+        .reason-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            border-color: #ff69b4;
+        }
+
+        .reason-emoji {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .reason-text {
+            color: white;
+            font-size: 18px;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            font-size: 30px;
+            animation: floatUp 5s infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .final-message {
+            text-align: center;
+            font-size: 32px;
+            color: #ff69b4;
+            text-shadow: 0 0 20px #ff1493;
+            margin: 40px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .kuromi-pattern {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <div class="intro-screen" id="introScreen">
+            <div class="heart-icon">💜</div>
+            <h1 class="main-title">Para mi Amor🌸</h1>
+            <p class="message">Te amooo </p>
+            <button class="start-btn" onclick="startExperience()">✨ Con todo mi amor para la niña mas bonita  ✨
+              Precionamee 
+            </button>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <div class="card kuromi-section">
+                <div class="kuromi-text">🎀💜</div>
+                <h2 class="message">
+                    Hola mi <span class="highlight">Niña Preciosa</span> 💕
+                </h2>
+                <p class="message">
+                    Mi <span class="highlight">Candy</span> hermosa, preparé esto para ti...
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 class="message" style="color: #ff69b4; font-size: 32px;">
+                    🏎 Que Nuestro Amor sea como un Carro a Toda Velocidad 🏎
+                </h2>
+                <div class="car-section">
+                    <div class="car-emoji">🏎</div>
+                    <p class="message">
+                        Me encanta que compartamos la misma <span class="highlight">pasión por los carros</span>. 
+                        Cada vez que hablamos de autos, siento que estamos en la misma frecuencia, 
+                        acelerando juntos hacia el futuro. 💨
+                    </p>
+                    <div class="car-emoji">🏁</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="message" style="color: #ff69b4; font-size: 32px; margin-bottom: 30px;">
+                    💜 Razones por las que eres increíble 💜
+                </h2>
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <span class="reason-emoji">🎀</span>
+                        <p class="reason-text">Tienes el estilo más cool, como Kuromi</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-emoji">✨</span>
+                        <p class="reason-text">Iluminas cada uno de mis días</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-emoji">🏎</span>
+                        <p class="reason-text">Aceleras mi corazón cada vez que te veo</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-emoji">💕</span>
+                        <p class="reason-text">Eres mi persona favorita en el mundo</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-emoji">🌙</span>
+                        <p class="reason-text">Haces que cada momento sea mágico</p>
+                    </div>
+                    <div class="reason-card">
+                        <span class="reason-emoji">🎵</span>
+                        <p class="reason-text">Tu risa es mi canción favorita</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card kuromi-section">
+                <div class="kuromi-text">🖤💜🤍</div>
+                <p class="message">
+                    Eres tan única y especial como <span class="highlight">Kuromi</span>, 
+                    con ese toque rebelde pero tierno que me tiene completamente enamorado. 
+                    Cada detalle tuyo me fascina, desde tu personalidad hasta tus gustos. 🎀
+                </p>
+            </div>
+
+            <div class="card">
+                <p class="message" style="font-size: 28px;">
+                    <span class="highlight">Amor</span>, quiero que sepas que eres 
+                    la persona más especial de mi vida. 💖
+                </p>
+                <p class="message" style="margin-top: 20px;">
+                    Contigo, cada día es una aventura. Ya sea hablando , 
+                   caminando, jugando, riendo o simplemente estando juntos... 
+                    todo es perfecto a tu lado. 🌟
+                </p>
+                <p class="message" style="margin-top: 20px;">
+                    Gracias por ser tú, por compartir tu vida  conmigo, 
+                    y por hacerme el más feliz. 💜
+                </p>
+            </div>
+
+            <div class="final-message">
+                ¡Te amo mucho, mi Niña hermosa! 💜✨🎀
+                <div style="margin-top: 20px; font-size: 60px;">
+                    🏎💕🎀
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear estrellas
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Crear patrones de Kuromi
+        function createKuromiPattern() {
+            const symbols = ['🎀', '💜', '🖤', '🤍', '✨'];
+            for (let i = 0; i < 30; i++) {
+                const pattern = document.createElement('div');
+                pattern.className = 'kuromi-pattern';
+                pattern.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                pattern.style.left = Math.random() * 100 + '%';
+                pattern.style.top = Math.random() * 100 + '%';
+                document.body.appendChild(pattern);
+            }
+        }
+
+        // Crear corazones flotantes
+        function createFloatingHeart() {
+            const hearts = ['💜', '💕', '💖', '🖤', '🤍'];
+            const heart = document.createElement('div');
+            heart.className = 'floating-hearts';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function startExperience() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            createKuromiPattern();
+            
+            // Crear corazones flotantes continuamente
+            setInterval(createFloatingHeart, 800);
+            
+            // Scroll suave al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Efecto de parallax en las tarjetas
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.card');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 2;
+                card.style.transform = `translateX(${x * speed}px) translateY(${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
